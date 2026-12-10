@@ -1,0 +1,58 @@
+import {
+  Code2,
+  Megaphone,
+  Search,
+  Share2,
+  PenTool,
+  Server,
+  TrendingUp,
+  FileText,
+  Cpu,
+  Target,
+  Smartphone,
+  SearchCheck,
+  Palette,
+  MessageSquare,
+  LifeBuoy,
+  Stethoscope,
+  GraduationCap,
+  ShoppingBag,
+  Building2,
+  Plane,
+  Rocket,
+  Briefcase,
+  Store,
+  Layers,
+} from 'lucide-react';
+
+const iconMap = {
+  Code2,
+  Megaphone,
+  Search,
+  Share2,
+  PenTool,
+  Server,
+  TrendingUp,
+  FileText,
+  Cpu,
+  Target,
+  Smartphone,
+  SearchCheck,
+  Palette,
+  MessageSquare,
+  LifeBuoy,
+  Stethoscope,
+  GraduationCap,
+  ShoppingBag,
+  Building2,
+  Plane,
+  Rocket,
+  Briefcase,
+  Store,
+  Layers,
+};
+
+export default function IconRenderer({ name, className = 'w-5 h-5', strokeWidth = 1.75 }) {
+  const IconComponent = iconMap[name] || Layers;
+  return <IconComponent className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
+}
