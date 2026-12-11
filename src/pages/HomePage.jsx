@@ -7,17 +7,15 @@ import IconRenderer from '../components/common/IconRenderer';
 import HeroIllustration from '../components/home/HeroIllustration';
 import ServiceTree from '../components/services/ServiceTree';
 import ServiceGrid from '../components/services/ServiceGrid';
-import ProjectCard from '../components/portfolio/ProjectCard';
+import ProjectShowcase from '../components/portfolio/ProjectShowcase';
 import FAQAccordion from '../components/home/FAQAccordion';
 import CTASection from '../components/home/CTASection';
 import { company } from '../data/company';
-import { projects } from '../data/projects';
 import { industries } from '../data/industries';
 import { processSteps } from '../data/process';
 import { faqs } from '../data/faq';
 
 export default function HomePage() {
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
   const homeFaqs = faqs.slice(0, 5);
 
   return (
@@ -215,31 +213,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7.6 Featured Projects */}
-      <section className="py-16 sm:py-20 bg-[#F8FAFC] border-y border-[#EAECF0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <SectionHeader
-              eyebrow="Featured Projects"
-              title="Software products, platforms, and client solutions."
-              description="Explore selected projects across AI & healthcare, social platforms, and business websites from our 11-project portfolio."
-            />
-            <Link
-              to="/portfolio"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] shrink-0"
-            >
-              Explore All Projects
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 7.6 Scroll-Driven Project Showcase (Homepage Only) */}
+      <ProjectShowcase />
 
       {/* 7.7 Industries We Serve */}
       <section className="py-16 sm:py-20 bg-white">

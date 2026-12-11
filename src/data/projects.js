@@ -99,6 +99,9 @@ export const projects = [
     seoTitle: 'MedReportAI | AI Healthcare Project by AKITS',
     category: ['AI & Machine Learning', 'Healthcare Technology'],
     primaryCategory: 'AI & Machine Learning',
+    showcaseCategory: 'AI & Healthcare',
+    showcaseDescription:
+      'An AI-powered medical report analysis platform designed to simplify complex health documents through OCR and AI-generated explanations in accessible language.',
     portfolioGroup: 'software-products',
     visualTheme: 'ai',
     projectType: 'AI-powered healthcare report analysis platform',
@@ -166,6 +169,9 @@ export const projects = [
     seoTitle: 'Kharagpur Eats | Local Food Discovery Web Application by AKITS',
     category: ['Web Applications'],
     primaryCategory: 'Web Applications',
+    showcaseCategory: 'Food Discovery',
+    showcaseDescription:
+      'A local food discovery platform concept designed to connect people with restaurants and food businesses across Kharagpur.',
     portfolioGroup: 'web-apps-concepts',
     visualTheme: 'web-app',
     projectType: 'Local food discovery platform',
@@ -225,6 +231,9 @@ export const projects = [
     seoTitle: 'Collégé (College Story) | Campus Social Platform by AKITS',
     category: ['Web Applications', 'Education & Social Platforms'],
     primaryCategory: 'Education & Social Platforms',
+    showcaseCategory: 'Social Networking',
+    showcaseDescription:
+      'A college-focused social networking and dating platform concept designed to help students discover connections and build meaningful campus communities.',
     portfolioGroup: 'startup-ventures',
     visualTheme: 'social',
     projectType: 'College-focused dating and social networking platform',
@@ -293,6 +302,9 @@ export const projects = [
     seoTitle: 'Route King | Bus Route Discovery Concept by AKITS',
     category: ['Web Applications', 'Travel & Transportation'],
     primaryCategory: 'Travel & Transportation',
+    showcaseCategory: 'Transportation',
+    showcaseDescription:
+      'A transportation discovery platform concept designed to help users explore intercity bus routes and timetable information.',
     portfolioGroup: 'web-apps-concepts',
     visualTheme: 'travel',
     projectType: 'Bus route and timetable discovery platform',
@@ -351,6 +363,9 @@ export const projects = [
     seoTitle: 'Bharat PG | Kharagpur Accommodation Website by AKITS',
     category: ['Business Websites'],
     primaryCategory: 'Business Websites',
+    showcaseCategory: 'Accommodation',
+    showcaseDescription:
+      'A digital accommodation platform designed to present PG rooms, facilities, and enquiry information for students and working professionals.',
     portfolioGroup: 'client-websites',
     visualTheme: 'business',
     projectType: 'Client website project (PG Accommodation)',
@@ -410,6 +425,9 @@ export const projects = [
     seoTitle: 'Deb Jewellery Management | Retail & Catalog Platform by AKITS',
     category: ['SaaS & Business Software', 'E-commerce & Retail'],
     primaryCategory: 'SaaS & Business Software',
+    showcaseCategory: 'Retail Software',
+    showcaseDescription:
+      'A jewellery business digital solution designed to organize product publishing, catalog management, wishlist, and shopping interactions.',
     portfolioGroup: 'software-products',
     visualTheme: 'saas',
     projectType: 'Jewellery business website and management platform',
@@ -471,6 +489,9 @@ export const projects = [
     seoTitle: 'GS Consultant | Recruitment & HR Business Website by AKITS',
     category: ['Business Websites'],
     primaryCategory: 'Business Websites',
+    showcaseCategory: 'Recruitment & Consulting',
+    showcaseDescription:
+      'A recruitment and consulting business website designed to improve online visibility and help connect employers and job seekers.',
     portfolioGroup: 'client-websites',
     visualTheme: 'business',
     projectType: 'Recruitment and consulting business website',
@@ -525,6 +546,9 @@ export const projects = [
     seoTitle: 'Gupta Real Estate | Real Estate Website Project by AKITS',
     category: ['Business Websites'],
     primaryCategory: 'Business Websites',
+    showcaseCategory: 'Real Estate',
+    showcaseDescription:
+      'A real estate business website project focused on presenting property-related information and establishing a professional digital presence.',
     portfolioGroup: 'client-websites',
     visualTheme: 'business',
     projectType: 'Real estate business website',
@@ -579,6 +603,9 @@ export const projects = [
     seoTitle: 'Gupta Engineering Works | Engineering Website Project by AKITS',
     category: ['Business Websites'],
     primaryCategory: 'Business Websites',
+    showcaseCategory: 'Engineering',
+    showcaseDescription:
+      'An engineering business website project designed to present company information, services, and business capabilities through a professional digital platform.',
     portfolioGroup: 'client-websites',
     visualTheme: 'business',
     projectType: 'Engineering business website',
@@ -633,6 +660,9 @@ export const projects = [
     seoTitle: 'Maa Malti Tours & Travels | Travel & Cab Booking Website by AKITS',
     category: ['Web Applications', 'Travel & Transportation'],
     primaryCategory: 'Travel & Transportation',
+    showcaseCategory: 'Travel & Booking',
+    showcaseDescription:
+      'A travel and cab booking website project designed to make transportation enquiries and customer communication more accessible.',
     portfolioGroup: 'web-apps-concepts',
     visualTheme: 'travel',
     projectType: 'Cab booking and travel website',
@@ -687,6 +717,9 @@ export const projects = [
     seoTitle: 'TechSha | EdTech Startup Project by AKITS',
     category: ['Education & Social Platforms', 'SaaS & Business Software'],
     primaryCategory: 'Education & Social Platforms',
+    showcaseCategory: 'Education Technology',
+    showcaseDescription:
+      'An EdTech startup concept designed to connect students, teachers, and parents through a unified educational platform.',
     portfolioGroup: 'startup-ventures',
     visualTheme: 'edtech',
     projectType: 'EdTech startup and platform (Archived)',
