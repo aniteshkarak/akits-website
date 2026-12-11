@@ -78,3 +78,45 @@
 .animate-sheen {
   animation: subtle-sheen 4s ease-in-out infinite;
 }
+
+/* Infinite Sector Carousel Marquee (Homepage Industries Section) */
+@keyframes sector-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sector-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: sector-marquee 42s linear infinite;
+}
+
+@media (hover: hover) {
+  .sector-marquee-viewport:hover .sector-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sector-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100% !important;
+  }
+
+  .sector-marquee-group {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    padding-right: 0 !important;
+  }
+
+  .sector-marquee-duplicate {
+    display: none !important;
+  }
+}

@@ -8,11 +8,11 @@ import HeroIllustration from '../components/home/HeroIllustration';
 import ServiceTree from '../components/services/ServiceTree';
 import ServiceGrid from '../components/services/ServiceGrid';
 import ProjectShowcase from '../components/portfolio/ProjectShowcase';
+import IndustriesMarquee from '../components/home/IndustriesMarquee';
+import WorkflowSection from '../components/home/WorkflowSection';
 import FAQAccordion from '../components/home/FAQAccordion';
 import CTASection from '../components/home/CTASection';
 import { company } from '../data/company';
-import { industries } from '../data/industries';
-import { processSteps } from '../data/process';
 import { faqs } from '../data/faq';
 
 export default function HomePage() {
@@ -216,8 +216,8 @@ export default function HomePage() {
       {/* 7.6 Scroll-Driven Project Showcase (Homepage Only) */}
       <ProjectShowcase />
 
-      {/* 7.7 Industries We Serve */}
-      <section className="py-16 sm:py-20 bg-white">
+      {/* 7.7 Industries We Serve (Infinite Automatic Right-to-Left Sector Carousel) */}
+      <section className="py-16 sm:py-20 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeader
@@ -234,68 +234,12 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {industries.map((ind) => (
-              <Link
-                key={ind.id}
-                to={`/industries#${ind.slug}`}
-                className="group rounded-2xl border border-[#EAECF0] bg-[#F8FAFC] hover:bg-white hover:border-[#2563EB]/40 hover:shadow-sm p-5 transition-all"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white border border-[#EAECF0] text-[#2563EB] flex items-center justify-center mb-3 group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB] transition-colors">
-                  <IconRenderer name={ind.icon} className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-[#101828] group-hover:text-[#2563EB] transition-colors">
-                  {ind.name}
-                </h3>
-                <p className="mt-1.5 text-xs text-[#667085] leading-relaxed">
-                  {ind.summary}
-                </p>
-              </Link>
-            ))}
-          </div>
+          <IndustriesMarquee />
         </div>
       </section>
 
-      {/* 7.8 Development Process */}
-      <section className="py-16 sm:py-20 bg-[#F8FAFC] border-y border-[#EAECF0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <SectionHeader
-              eyebrow="Our Process"
-              title="A clear 7-stage delivery workflow."
-              description="Structured execution from initial consultation through launch and ongoing support."
-            />
-            <Link
-              to="/process"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] shrink-0"
-            >
-              Explore Detailed Process
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4">
-            {processSteps.map((item) => (
-              <div
-                key={item.step}
-                className="bg-white border border-[#EAECF0] rounded-2xl p-4 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#EFF6FF] text-[#2563EB] text-xs font-bold mb-3">
-                    0{item.step}
-                  </span>
-                  <h3 className="text-sm font-bold text-[#101828]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-[#667085] leading-relaxed">
-                    {item.shortDesc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 7.8 Development Process (Scroll-Controlled 7-Stage Stacking Animation) */}
+      <WorkflowSection />
 
       {/* 7.9 Technology Stack */}
       <section className="py-16 sm:py-20 bg-white">
