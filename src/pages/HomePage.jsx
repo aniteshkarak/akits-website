@@ -17,7 +17,7 @@ import { processSteps } from '../data/process';
 import { faqs } from '../data/faq';
 
 export default function HomePage() {
-  const featuredProjects = projects.slice(0, 3);
+  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
   const homeFaqs = faqs.slice(0, 5);
 
   return (
@@ -220,9 +220,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <SectionHeader
-              eyebrow="Featured Concepts"
-              title="Architecture and project concepts."
-              description="Representative demo and concept blueprints demonstrating our web development, custom software, and digital marketing workflows."
+              eyebrow="Featured Projects"
+              title="Software products, platforms, and client solutions."
+              description="Explore selected projects across AI & healthcare, social platforms, and business websites from our 11-project portfolio."
             />
             <Link
               to="/portfolio"

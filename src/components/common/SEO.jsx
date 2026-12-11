@@ -7,10 +7,13 @@ import {
 
 export default function SEO({
   title,
+  rawTitle = null,
   description,
   path = '/',
+  image = null,
   breadcrumbs = null,
   includeLocalBusiness = false,
+  extraSchemas = [],
 }) {
   const schemas = [buildOrganizationSchema()];
 
@@ -22,10 +25,16 @@ export default function SEO({
     schemas.push(buildBreadcrumbSchema(breadcrumbs));
   }
 
+  if (extraSchemas && extraSchemas.length > 0) {
+    schemas.push(...extraSchemas);
+  }
+
   usePageMeta({
     title,
+    rawTitle,
     description,
     path,
+    image,
     schemas,
   });
 

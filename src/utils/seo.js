@@ -74,3 +74,19 @@ export function buildBreadcrumbSchema(items) {
     })),
   };
 }
+
+export function buildProjectSchema(project) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    description: project.shortDescription,
+    url: `${company.siteUrl}/portfolio/${project.slug}`,
+    genre: project.category,
+    creator: {
+      '@type': 'Organization',
+      name: company.brandName,
+      legalName: company.fullName,
+    },
+  };
+}

@@ -24,15 +24,19 @@ function upsertCanonicalLink(href) {
 
 export function usePageMeta({
   title,
+  rawTitle = null,
   description,
   path = '/',
   type = 'website',
+  image = null,
   schemas = [],
 }) {
   useEffect(() => {
-    const fullTitle = title
-      ? `${title} | ${company.brandName}`
-      : `${company.brandName} — ${company.brandDescriptor}`;
+    const fullTitle = rawTitle
+      ? rawTitle
+      : title
+        ? `${title} | ${company.brandName}`
+        : `${company.brandName} — ${company.brandDescriptor}`;
     const metaDesc = description || company.introduction;
     const canonicalUrl = `${company.siteUrl}${path === '/' ? '/' : path}`;
 
@@ -44,6 +48,10 @@ export function usePageMeta({
     upsertMetaTag('property', 'og:type', type);
     upsertMetaTag('property', 'og:url', canonicalUrl);
     upsertMetaTag('property', 'og:site_name', company.brandName);
+    if (image) {
+      upsertMetaTag('property', 'og:image', image);
+      upsertMetaTag('name', 'twitter:image', image);
+    }
     upsertMetaTag('name', 'twitter:card', 'summary_large_image');
     upsertMetaTag('name', 'twitter:title', fullTitle);
     upsertMetaTag('name', 'twitter:description', metaDesc);
@@ -65,5 +73,5 @@ export function usePageMeta({
     } else if (scriptEl) {
       scriptEl.remove();
     }
-  }, [title, description, path, type, schemas]);
+  }, [title, rawTitle, description, path, type, image, schemas]);
 }
