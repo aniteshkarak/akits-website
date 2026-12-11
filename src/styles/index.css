@@ -65,3 +65,16 @@
   width: 1px;
   background-color: #D0D5DD;
 }
+
+@keyframes subtle-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  45%, 100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+.animate-sheen {
+  animation: subtle-sheen 4s ease-in-out infinite;
+}
