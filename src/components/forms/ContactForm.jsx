@@ -28,17 +28,15 @@ const enquirySchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(7, 'Please enter a valid phone or WhatsApp number.')
-    .max(20, 'Phone number appears too long.')
-    .regex(/^[+\d\s()-]+$/, 'Phone number can contain only digits, spaces, +, -, and ().'),
+    .min(7, 'Please enter a valid mobile number.')
+    .max(20, 'Mobile number appears too long.')
+    .regex(/^[+\d\s()-]+$/, 'Mobile number can contain only digits, spaces, +, -, and ().'),
   businessName: z
     .string()
     .trim()
     .min(2, 'Please enter your business or organization name.')
     .max(120, 'Business name must be 120 characters or fewer.'),
-  industry: z
-    .string()
-    .min(1, 'Please select your industry.'),
+  industry: z.string().optional(),
   interestedService: z
     .string()
     .min(1, 'Please select the service you are interested in.'),
@@ -46,8 +44,8 @@ const enquirySchema = z.object({
   projectDescription: z
     .string()
     .trim()
-    .min(15, 'Please share a brief description of your project (at least 15 characters).')
-    .max(2000, 'Project description must be 2000 characters or fewer.'),
+    .min(15, 'Please share a brief message about your project (at least 15 characters).')
+    .max(2000, 'Message must be 2000 characters or fewer.'),
 });
 
 const budgetRanges = [
@@ -240,19 +238,19 @@ export default function ContactForm({ defaultService = '' }) {
           )}
         </div>
 
-        {/* Phone */}
+        {/* Mobile Number */}
         <div>
           <label
             htmlFor="phone"
             className="block text-sm font-medium text-[#101828] mb-1.5"
           >
-            Phone / WhatsApp Number <span className="text-red-600" aria-hidden="true">*</span>
+            Mobile Number <span className="text-red-600" aria-hidden="true">*</span>
           </label>
           <input
             id="phone"
             type="tel"
             autoComplete="tel"
-            placeholder="+91 98765 43210"
+            placeholder="+91 8972460400"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'phone-error' : undefined}
             {...register('phone')}
@@ -294,24 +292,20 @@ export default function ContactForm({ defaultService = '' }) {
           )}
         </div>
 
-        {/* Industry */}
+        {/* Industry (Optional) */}
         <div>
           <label
             htmlFor="industry"
             className="block text-sm font-medium text-[#101828] mb-1.5"
           >
-            Industry <span className="text-red-600" aria-hidden="true">*</span>
+            Industry <span className="text-xs text-[#667085] font-normal">(Optional)</span>
           </label>
           <select
             id="industry"
-            aria-invalid={Boolean(errors.industry)}
-            aria-describedby={errors.industry ? 'industry-error' : undefined}
             {...register('industry')}
-            className={`w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#101828] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] ${
-              errors.industry ? 'border-red-500' : 'border-[#D0D5DD]'
-            }`}
+            className="w-full rounded-lg border border-[#D0D5DD] bg-white px-3.5 py-2.5 text-sm text-[#101828] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
           >
-            <option value="">Select industry...</option>
+            <option value="">Select industry (optional)...</option>
             {industries.map((ind) => (
               <option key={ind.id} value={ind.name}>
                 {ind.name}
@@ -319,11 +313,6 @@ export default function ContactForm({ defaultService = '' }) {
             ))}
             <option value="Other">Other</option>
           </select>
-          {errors.industry && (
-            <p id="industry-error" className="mt-1.5 text-xs text-red-600">
-              {errors.industry.message}
-            </p>
-          )}
         </div>
 
         {/* Interested Service */}
@@ -380,18 +369,18 @@ export default function ContactForm({ defaultService = '' }) {
         </select>
       </div>
 
-      {/* Project Description */}
+      {/* Message */}
       <div>
         <label
           htmlFor="projectDescription"
           className="block text-sm font-medium text-[#101828] mb-1.5"
         >
-          Project Description <span className="text-red-600" aria-hidden="true">*</span>
+          Message <span className="text-red-600" aria-hidden="true">*</span>
         </label>
         <textarea
           id="projectDescription"
           rows={4}
-          placeholder="Tell us about your business goals, website or software needs, or digital marketing objectives..."
+          placeholder="Tell us about your project, website or software needs, or digital marketing goals..."
           aria-invalid={Boolean(errors.projectDescription)}
           aria-describedby={errors.projectDescription ? 'projectDescription-error' : undefined}
           {...register('projectDescription')}

@@ -35,11 +35,12 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-50 bg-white/95 backdrop-blur-xs border-b border-[#EAECF0]"
-      onMouseLeave={() => setMegaMenuOpen(false)}
-    >
+    <>
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-50 bg-white/95 backdrop-blur-xs border-b border-[#EAECF0]"
+        onMouseLeave={() => setMegaMenuOpen(false)}
+      >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-[68px] flex items-center justify-between gap-4">
           {/* Brand Logo */}
@@ -154,7 +155,8 @@ export default function Navbar() {
         isOpen={megaMenuOpen}
         onClose={() => setMegaMenuOpen(false)}
       />
-      <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
     </header>
+    <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+    </>
   );
 }

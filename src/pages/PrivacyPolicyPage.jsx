@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-2 text-sm text-[#667085]">
-            Applies to {company.fullName} ({company.location.display})
+            Applies to {company.brandName} ({company.fullName}) &bull; {company.location.display}
           </p>
         </div>
       </section>
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
           <div>
             <h2 className="text-xl font-bold text-[#101828] mb-2">1. Information You Provide</h2>
             <p>
-              When you choose to contact AKITS through an active enquiry channel (such as email,
+              When you choose to contact AKITS ({company.fullName}) through an active enquiry channel (such as email,
               phone, WhatsApp, or a connected enquiry endpoint), we collect only the contact and
               project details you voluntarily provide—such as your name, email address, phone
               number, business name, and project description.
@@ -73,10 +73,17 @@ export default function PrivacyPolicyPage() {
               For privacy questions or to request updates or deletion of shared enquiry details,
               please contact us at{' '}
               <a
-                href={`mailto:${company.contact.email}`}
+                href={company.contact.mailtoHref}
                 className="text-[#2563EB] hover:underline"
               >
                 {company.contact.email}
+              </a>
+              {' '}or{' '}
+              <a
+                href={company.contact.telHref}
+                className="text-[#2563EB] hover:underline"
+              >
+                {company.contact.phone}
               </a>
               .
             </p>

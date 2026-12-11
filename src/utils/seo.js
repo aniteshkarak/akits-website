@@ -4,9 +4,17 @@ export function buildOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: company.name,
+    name: company.brandName,
+    legalName: company.fullName,
     url: company.siteUrl,
     description: company.introduction,
+    founder: {
+      '@type': 'Person',
+      name: company.founder,
+      jobTitle: company.designation,
+    },
+    email: company.email,
+    telephone: company.phoneInternational,
     address: {
       '@type': 'PostalAddress',
       addressLocality: company.location.city,
@@ -20,9 +28,17 @@ export function buildLocalBusinessSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    name: company.fullName,
+    name: company.brandName,
+    legalName: company.fullName,
     url: company.siteUrl,
     description: company.introduction,
+    founder: {
+      '@type': 'Person',
+      name: company.founder,
+      jobTitle: company.designation,
+    },
+    email: company.email,
+    telephone: company.phoneInternational,
     areaServed: [
       {
         '@type': 'City',

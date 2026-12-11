@@ -30,7 +30,9 @@ export function usePageMeta({
   schemas = [],
 }) {
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${company.name}` : company.fullName;
+    const fullTitle = title
+      ? `${title} | ${company.brandName}`
+      : `${company.brandName} — ${company.brandDescriptor}`;
     const metaDesc = description || company.introduction;
     const canonicalUrl = `${company.siteUrl}${path === '/' ? '/' : path}`;
 
@@ -41,7 +43,7 @@ export function usePageMeta({
     upsertMetaTag('property', 'og:description', metaDesc);
     upsertMetaTag('property', 'og:type', type);
     upsertMetaTag('property', 'og:url', canonicalUrl);
-    upsertMetaTag('property', 'og:site_name', company.name);
+    upsertMetaTag('property', 'og:site_name', company.brandName);
     upsertMetaTag('name', 'twitter:card', 'summary_large_image');
     upsertMetaTag('name', 'twitter:title', fullTitle);
     upsertMetaTag('name', 'twitter:description', metaDesc);

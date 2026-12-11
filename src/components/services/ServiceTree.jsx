@@ -94,7 +94,13 @@ export default function ServiceTree() {
               aria-expanded={isOpen}
               className="tree-branch-item pl-3"
             >
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#EAECF0] bg-[#F8FAFC] hover:bg-[#F2F4F7]/60 transition-colors">
+              <div
+                className={`flex items-center justify-between gap-2 rounded-xl border transition-colors ${
+                  isOpen
+                    ? 'border-[#2563EB]/35 bg-[#EFF6FF]/50'
+                    : 'border-[#EAECF0] bg-[#F8FAFC] hover:bg-[#F2F4F7]/60'
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => toggleNode(category.id)}

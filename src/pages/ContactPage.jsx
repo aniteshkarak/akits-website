@@ -47,9 +47,14 @@ export default function ContactPage() {
           {/* Contact Info Sidebar */}
           <div className="lg:col-span-4 space-y-6">
             <div className="rounded-2xl border border-[#EAECF0] bg-[#F8FAFC] p-6 space-y-5">
-              <h2 className="text-lg font-bold text-[#101828]">
-                Direct Contact Details
-              </h2>
+              <div>
+                <h2 className="text-lg font-bold text-[#101828]">
+                  Direct Contact Details
+                </h2>
+                <p className="text-xs text-[#667085] mt-1">
+                  {company.brandName} ({company.fullName})
+                </p>
+              </div>
 
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
@@ -69,7 +74,7 @@ export default function ContactPage() {
                   <div>
                     <p className="font-semibold text-[#101828]">Email</p>
                     <a
-                      href={`mailto:${company.contact.email}`}
+                      href={company.contact.mailtoHref}
                       className="text-[#2563EB] hover:underline break-all"
                     >
                       {company.contact.email}
@@ -82,9 +87,9 @@ export default function ContactPage() {
                     <Phone className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="font-semibold text-[#101828]">Phone</p>
+                    <p className="font-semibold text-[#101828]">Mobile Number</p>
                     <a
-                      href={`tel:${company.contact.phone.replace(/\s+/g, '')}`}
+                      href={company.contact.telHref}
                       className="text-[#344054] hover:text-[#2563EB]"
                     >
                       {company.contact.phone}
@@ -115,13 +120,6 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-
-            {company.contact.isPlaceholderContact && (
-              <p className="text-xs text-[#667085] px-1">
-                Note: Contact phone, email, and WhatsApp number are configurable via{' '}
-                <code>.env</code> or <code>src/data/company.js</code>.
-              </p>
-            )}
           </div>
 
           {/* Enquiry Form */}

@@ -17,7 +17,7 @@ export default function ServiceGrid() {
         return (
           <article
             key={category.id}
-            className={`group bg-white border border-[#EAECF0] rounded-2xl p-6 flex flex-col justify-between hover:border-[#2563EB]/40 hover:shadow-md transition-all duration-200 ${
+            className={`group bg-white border border-[#EAECF0] rounded-2xl p-6 flex flex-col justify-between hover:border-[#2563EB]/40 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#101828]/5 transition-all duration-200 ${
               isLastSingle ? 'lg:col-span-3 lg:flex-row lg:items-center lg:gap-8' : ''
             }`}
           >

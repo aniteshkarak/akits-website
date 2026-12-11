@@ -1,4 +1,4 @@
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, Phone, Mail } from 'lucide-react';
 import Button from '../common/Button';
 import { company } from '../../data/company';
 
@@ -22,6 +22,23 @@ export default function CTASection({
             <p className="mt-3 text-sm sm:text-base text-[#D0D5DD] leading-relaxed">
               {description}
             </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#D0D5DD]">
+              <a
+                href={company.contact.telHref}
+                className="inline-flex items-center gap-2 hover:text-white transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#60A5FA]" aria-hidden="true" />
+                <span>{company.contact.phone}</span>
+              </a>
+              <a
+                href={company.contact.mailtoHref}
+                className="inline-flex items-center gap-2 hover:text-white transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#60A5FA]" aria-hidden="true" />
+                <span>{company.contact.email}</span>
+              </a>
+            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">

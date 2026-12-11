@@ -8,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#101828] text-white border-t border-[#1D2939]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
@@ -152,14 +152,14 @@ export default function Footer() {
             </h3>
             <div className="space-y-3 text-sm text-[#D0D5DD]">
               <a
-                href={`mailto:${company.contact.email}`}
+                href={company.contact.mailtoHref}
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#60A5FA] shrink-0" aria-hidden="true" />
                 <span>{company.contact.email}</span>
               </a>
               <a
-                href={`tel:${company.contact.phone.replace(/\s+/g, '')}`}
+                href={company.contact.telHref}
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#60A5FA] shrink-0" aria-hidden="true" />
@@ -183,7 +183,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-8 border-t border-[#1D2939] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#98A2B3]">
           <p>
-            &copy; {currentYear} {company.fullName}. Serving {company.location.display}.
+            &copy; {currentYear} {company.brandName} ({company.fullName}). {company.location.display}.
           </p>
           <div className="flex items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">

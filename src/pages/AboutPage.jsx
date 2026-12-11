@@ -1,4 +1,4 @@
-import { MapPin, CheckCircle2, ArrowRight } from 'lucide-react';
+import { MapPin, CheckCircle2, ArrowRight, UserCheck } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import Breadcrumbs from '../components/common/Breadcrumbs';
 import SectionHeader from '../components/common/SectionHeader';
@@ -97,6 +97,48 @@ export default function AboutPage() {
               platforms today that seamlessly scale into full custom software, automation, and
               multi-channel customer acquisition systems tomorrow.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Founder Section */}
+      <section className="py-14 sm:py-16 bg-[#F8FAFC] border-t border-[#EAECF0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white border border-[#EAECF0] rounded-2xl p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center gap-7 sm:gap-10">
+            {/* Typographic Emblem (No fabricated photo) */}
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#101828] text-white flex flex-col items-center justify-center shrink-0 border border-[#EAECF0] shadow-xs">
+              <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+                AK
+              </span>
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-[#60A5FA] mt-1">
+                {company.brandName}
+              </span>
+            </div>
+
+            <div className="flex-1 space-y-3">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2563EB] bg-[#EFF6FF] px-3 py-1 rounded-full">
+                <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                Leadership
+              </div>
+
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#101828]">
+                  {company.founder}
+                </h2>
+                <p className="text-sm font-semibold text-[#344054] mt-1">
+                  {company.designation}, {company.brandName}{' '}
+                  <span className="font-normal text-[#667085]">
+                    ({company.fullName})
+                  </span>
+                </p>
+              </div>
+
+              <p className="text-sm sm:text-base text-[#667085] leading-relaxed max-w-3xl">
+                {company.introduction} Based in {company.location.display}, {company.brandName}{' '}
+                focuses on clear communication, clean software architecture, and practical digital
+                marketing built around real business goals.
+              </p>
+            </div>
           </div>
         </div>
       </section>

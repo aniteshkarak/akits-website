@@ -1,22 +1,42 @@
 /**
- * Centralized AKITS brand identity, contact configuration, and navigation metadata.
- * Update contact values via environment variables or directly here before deployment.
+ * Centralized AKITS brand identity, founder details, contact configuration, and navigation metadata.
  */
 
-const siteUrl = import.meta.env.VITE_SITE_URL || 'https://akits.in';
-const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'contact@akits.in';
-const contactPhone = import.meta.env.VITE_CONTACT_PHONE || '+91 00000 00000';
-const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '910000000000';
+const env = import.meta.env || {};
+const siteUrl = env.VITE_SITE_URL || 'https://akits.in';
+const contactEmail = env.VITE_CONTACT_EMAIL || 'aniteshkarak@gmail.com';
+const rawPhone = '8972460400';
+const phoneInternational = '+918972460400';
+const phoneDisplay = env.VITE_CONTACT_PHONE || '+91 8972460400';
+const whatsappNumber = env.VITE_WHATSAPP_NUMBER || '918972460400';
+const whatsappPrefillMessage =
+  'Hello AKITS, I would like to discuss a project. Please share more information about your services.';
+const whatsappBaseUrl = `https://wa.me/${whatsappNumber}`;
+const whatsappUrl = `${whatsappBaseUrl}?text=${encodeURIComponent(whatsappPrefillMessage)}`;
 
 export const company = {
   name: 'AKITS',
-  fullName: 'AKITS — Software & Digital Solutions',
+  brandName: 'AKITS',
+  brandDescriptor: 'Software & Digital Solutions',
+  fullName: 'Anitesh Karak IT Solution',
+  founder: 'Anitesh Karak',
+  designation: 'Founder',
+  phone: rawPhone,
+  phoneDisplay,
+  phoneInternational,
+  telHref: `tel:${phoneInternational}`,
+  email: contactEmail,
+  mailtoHref: `mailto:${contactEmail}`,
+  whatsapp: whatsappBaseUrl,
+  whatsappUrl,
+  whatsappPrefillMessage,
+  tagline: 'Building Digital Experiences That Grow Businesses.',
   shortTagline: 'Your Technology Partner for Digital Success.',
   mainTagline: 'Building Digital Experiences That Grow Businesses.',
   heroSupportingText:
     'From modern websites and custom software to SEO and digital advertising, AKITS helps businesses build their online presence and reach more customers.',
   introduction:
-    'AKITS is a software and digital solutions company helping businesses establish their digital presence, connect with customers, generate leads, and grow through modern technology and digital marketing.',
+    'AKITS (Anitesh Karak IT Solution) is a software and digital solutions brand founded by Anitesh Karak, focused on helping businesses build a strong online presence through technology, creative solutions, and digital marketing.',
   location: {
     city: 'Kharagpur',
     state: 'West Bengal',
@@ -26,13 +46,14 @@ export const company = {
   siteUrl,
   contact: {
     email: contactEmail,
-    phone: contactPhone,
+    mailtoHref: `mailto:${contactEmail}`,
+    phone: phoneDisplay,
+    phoneInternational,
+    telHref: `tel:${phoneInternational}`,
     whatsappNumber,
-    whatsappUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      'Hello AKITS, I would like to discuss a software or digital marketing project.'
-    )}`,
-    isPlaceholderContact:
-      !import.meta.env.VITE_CONTACT_EMAIL && !import.meta.env.VITE_CONTACT_PHONE,
+    whatsapp: whatsappBaseUrl,
+    whatsappUrl,
+    whatsappPrefillMessage,
     availabilityNote: 'Monday – Saturday, 10:00 AM – 7:00 PM IST',
   },
   socials: [

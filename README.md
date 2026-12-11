@@ -51,9 +51,9 @@ Available variables:
 ```env
 VITE_API_BASE_URL=http://localhost:5000/api
 VITE_SITE_URL=https://akits.in
-VITE_CONTACT_EMAIL=hello@akits.example
-VITE_CONTACT_PHONE=+91 00000 00000
-VITE_WHATSAPP_NUMBER=910000000000
+VITE_CONTACT_EMAIL=aniteshkarak@gmail.com
+VITE_CONTACT_PHONE=+91 8972460400
+VITE_WHATSAPP_NUMBER=918972460400
 ```
 
 ### 3. Run Development Server

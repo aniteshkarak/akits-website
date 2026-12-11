@@ -24,7 +24,7 @@ export default function TermsPage() {
             Terms &amp; Conditions
           </h1>
           <p className="mt-2 text-sm text-[#667085]">
-            {company.fullName} &bull; {company.location.display}
+            {company.brandName} ({company.fullName}) &bull; {company.location.display}
           </p>
         </div>
       </section>
@@ -35,7 +35,7 @@ export default function TermsPage() {
             <h2 className="text-xl font-bold text-[#101828] mb-2">1. Website Purpose</h2>
             <p>
               This website provides informational overviews of software development, web design,
-              SEO, creative design, and digital marketing services offered by AKITS. Submitting an
+              SEO, creative design, and digital marketing services offered by AKITS ({company.fullName}). Submitting an
               enquiry does not create a binding service contract until scope, deliverables,
               timelines, and fees are mutually agreed upon in writing.
             </p>
@@ -80,10 +80,17 @@ export default function TermsPage() {
             <p>
               Questions regarding these terms may be directed to{' '}
               <a
-                href={`mailto:${company.contact.email}`}
+                href={company.contact.mailtoHref}
                 className="text-[#2563EB] hover:underline"
               >
                 {company.contact.email}
+              </a>
+              {' '}or{' '}
+              <a
+                href={company.contact.telHref}
+                className="text-[#2563EB] hover:underline"
+              >
+                {company.contact.phone}
               </a>
               .
             </p>

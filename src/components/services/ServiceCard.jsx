@@ -12,7 +12,7 @@ export default function ServiceCard({
   actionLabel = 'Learn More',
 }) {
   return (
-    <article className="group bg-white border border-[#EAECF0] rounded-2xl p-6 flex flex-col justify-between hover:border-[#2563EB]/40 hover:shadow-md transition-all duration-200">
+    <article className="group bg-white border border-[#EAECF0] rounded-2xl p-6 flex flex-col justify-between hover:border-[#2563EB]/40 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#101828]/5 transition-all duration-200">
       <div>
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0 group-hover:bg-[#2563EB] group-hover:text-white transition-colors">
