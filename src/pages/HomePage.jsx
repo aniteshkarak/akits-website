@@ -10,6 +10,7 @@ import ServiceGrid from '../components/services/ServiceGrid';
 import ProjectShowcase from '../components/portfolio/ProjectShowcase';
 import IndustriesMarquee from '../components/home/IndustriesMarquee';
 import WorkflowSection from '../components/home/WorkflowSection';
+import TechStackSection from '../components/home/TechStackSection';
 import FAQAccordion from '../components/home/FAQAccordion';
 import CTASection from '../components/home/CTASection';
 import { company } from '../data/company';
@@ -242,29 +243,7 @@ export default function HomePage() {
       <WorkflowSection />
 
       {/* 7.9 Technology Stack */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="Technology Stack"
-            title="Modern tools for reliable web and software delivery."
-            description="We build with battle-tested frontend, backend, database, and cloud technologies."
-            align="center"
-            className="mb-10"
-          />
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
-            {company.techStack.map((tech) => (
-              <div
-                key={tech.name}
-                className="rounded-xl border border-[#EAECF0] bg-[#F8FAFC] px-4 py-3.5 text-center"
-              >
-                <p className="text-sm font-bold text-[#101828]">{tech.name}</p>
-                <p className="text-[11px] text-[#667085] mt-0.5">{tech.category}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TechStackSection />
 
       {/* 7.10 FAQ */}
       <section className="py-16 sm:py-20 bg-[#F8FAFC] border-t border-[#EAECF0]">
